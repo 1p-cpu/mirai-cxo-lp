@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中小企業未来経営CXO｜社長一人で抱える経営を終わらせる</title>
+<meta name="description" content="会社は伸びている。でも、社長だけが止まれなくなっていく。成長痛を構造から変える、疑似経営チーム。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:     #0F1F38;
+  --navy-mid: #1A3354;
+  --navy-lt:  #243C5E;
+  --amber:    #C9873A;
+  --amber-lt: #E8A94C;
+  --white:    #F8F7F4;
+  --off-white:#F0EDE8;
+  --muted:    #8FA3B1;
+  --text:     #1A1A2E;
+  --text-sub: #4A5568;
+  --red-bg:   #FDF0F0;
+  --red-bd:   #C0392B;
+  --green:    #1D7A4F;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(15,31,56,0.96);
+  backdrop-filter: blur(8px);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-size: 13px; font-weight: 700; color: var(--white);
+  letter-spacing: 0.05em;
+}
+.nav-cta {
+  background: var(--amber);
+  color: var(--navy);
+  font-size: 12px; font-weight: 700;
+  padding: 8px 18px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--amber-lt); }
+
+/* ── SECTIONS ── */
+section { width: 100%; }
+
+.inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── FV ── */
+#fv {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 0 60px;
+  position: relative; overflow: hidden;
+}
+#fv::before {
+  content: '';
+  position: absolute; top: -20%; right: -10%; width: 60%; height: 120%;
+  background: var(--navy-mid);
+  transform: rotate(12deg);
+  z-index: 0;
+}
+#fv .inner { position: relative; z-index: 1; }
+
+.fv-pre {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--amber); text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.fv-line {
+  display: block;
+  width: 40px; height: 2px;
+  background: var(--amber);
+  margin-bottom: 1.5rem;
+}
+.fv-h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.fv-h1 span { color: var(--amber-lt); }
+
+.fv-sub-list {
+  margin: 2rem 0;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.fv-sub-item {
+  font-size: 15px; color: var(--muted);
+  display: flex; align-items: baseline; gap: 0.5rem;
+}
+.fv-sub-item::before {
+  content: '—';
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.fv-message {
+  margin-top: 2rem;
+  padding: 1.2rem 1.5rem;
+  border-left: 3px solid var(--amber);
+  background: rgba(201,135,58,0.08);
+}
+.fv-message p {
+  font-size: 14px; color: var(--white); line-height: 1.9;
+}
+.fv-message strong { color: var(--amber-lt); font-weight: 700; }
+
+.btn-cta {
+  display: inline-block;
+  margin-top: 2.5rem;
+  background: var(--amber);
+  color: var(--navy);
+  font-size: 15px; font-weight: 700;
+  padding: 16px 36px;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-cta:hover { background: var(--amber-lt); transform: translateY(-1px); }
+.btn-cta.outline {
+  background: transparent;
+  border: 2px solid var(--amber);
+  color: var(--amber);
+}
+.btn-cta.outline:hover { background: var(--amber); color: var(--navy); }
+
+/* ── DARK SECTION ── */
+.sec-dark {
+  background: var(--navy);
+  color: var(--white);
+  padding: 80px 0;
+}
+.sec-light {
+  background: var(--white);
+  padding: 80px 0;
+}
+.sec-offwhite {
+  background: var(--off-white);
+  padding: 80px 0;
+}
+
+.sec-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.8rem;
+}
+.sec-h2 {
+  font-size: clamp(20px, 3.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+}
+.sec-dark .sec-h2 { color: var(--white); }
+.sec-light .sec-h2, .sec-offwhite .sec-h2 { color: var(--text); }
+
+.sec-h2 em { color: var(--amber-lt); font-style: normal; }
+
+/* ── 独り言ブロック ── */
+.monologue-block {
+  display: flex; flex-direction: column; gap: 1.4rem;
+  margin: 2rem 0;
+}
+.mono {
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 700;
+  color: var(--amber-lt);
+  font-family: 'Noto Serif JP', serif;
+  line-height: 1.5;
+}
+
+.mono-small {
+  font-size: 15px; color: var(--muted); font-style: italic;
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* ── ボーダーつきリスト ── */
+.border-list {
+  display: flex; flex-direction: column;
+  border-left: 3px solid var(--amber);
+  padding-left: 1.2rem;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+.border-list li {
+  list-style: none;
+  font-size: 15px;
+  color: var(--white);
+  line-height: 1.7;
+}
+.sec-light .border-list li,
+.sec-offwhite .border-list li { color: var(--text); }
+
+/* ── 強調ボックス ── */
+.emphasis-box {
+  padding: 1.5rem;
+  border: 1.5px solid var(--amber);
+  background: rgba(201,135,58,0.06);
+  margin: 2rem 0;
+}
+.emphasis-box p {
+  font-size: 18px; font-weight: 700;
+  color: var(--amber-lt);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.danger-box {
+  padding: 1.2rem 1.5rem;
+  border: 1.5px solid var(--red-bd);
+  background: var(--red-bg);
+  margin: 1.5rem 0;
+}
+.danger-box p { font-size: 14px; color: var(--text); line-height: 1.8; }
+
+/* ── フロー矢印 ── */
+.flow {
+  display: flex; flex-direction: column;
+  gap: 0;
+  margin: 2rem 0;
+}
+.flow-item {
+  padding: 1rem 1.2rem;
+  background: var(--navy-mid);
+  font-size: 15px; color: var(--white);
+  position: relative;
+}
+.flow-item::after {
+  content: '↓';
+  position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+  font-size: 18px; color: var(--amber);
+  z-index: 1;
+}
+.flow-item:last-child::after { display: none; }
+.flow-spacer { height: 20px; }
+
+/* ── 2カラムグリッド ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.col-ok {
+  padding: 1.2rem;
+  background: rgba(29,122,79,0.08);
+  border: 1px solid var(--green);
+}
+.col-ng {
+  padding: 1.2rem;
+  background: rgba(192,57,43,0.06);
+  border: 1px solid var(--red-bd);
+}
+.col-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--amber-lt);
+  margin-bottom: 0.8rem;
+}
+.col-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.col-list li { font-size: 13px; color: var(--white); line-height: 1.6; }
+.col-ng .col-list li { color: var(--muted); }
+
+/* ── 8マトリクスグリッド ── */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 600px) {
+  .matrix-grid { grid-template-columns: 1fr; }
+}
+.matrix-item {
+  padding: 0.9rem 1rem 0.9rem 1.2rem;
+  background: var(--off-white);
+  border-left: 4px solid var(--amber);
+}
+.matrix-num { font-size: 11px; font-weight: 700; color: var(--amber); margin-bottom: 2px; }
+.matrix-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.matrix-q { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+/* ── After リスト ── */
+.after-list {
+  display: flex; flex-direction: column; gap: 0.7rem;
+  margin: 1.5rem 0;
+}
+.after-item {
+  display: flex; align-items: baseline; gap: 0.6rem;
+  font-size: 16px; color: var(--white);
+}
+.after-item::before {
+  content: '→';
+  color: var(--amber);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── 東パート ── */
+.story-list {
+  display: flex; flex-direction: column; gap: 1rem;
+  margin: 1.5rem 0;
+}
+.story-item {
+  font-size: 15px; color: var(--text);
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--amber);
+  line-height: 1.8;
+}
+
+.badge-row {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+.badge {
+  font-size: 11px; font-weight: 700;
+  padding: 5px 12px;
+  background: var(--navy);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── ターゲット ── */
+.target-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin: 1.5rem 0;
+}
+@media (max-width: 600px) { .target-grid { grid-template-columns: 1fr; } }
+
+.target-ok, .target-ng {
+  padding: 1.5rem;
+}
+.target-ok {
+  border: 1.5px solid var(--amber);
+  background: rgba(201,135,58,0.05);
+}
+.target-ng {
+  border: 1px solid rgba(192,57,43,0.3);
+  background: var(--red-bg);
+}
+.target-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.target-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.target-list li {
+  font-size: 14px; color: var(--text); line-height: 1.6;
+  padding-left: 1rem; position: relative;
+}
+.target-list li::before {
+  position: absolute; left: 0; font-weight: 700;
+}
+.target-ok .target-list li::before { content: '✓'; color: var(--green); }
+.target-ng .target-list li::before { content: '✗'; color: var(--red-bd); }
+
+/* ── CTA SECTION ── */
+#cta-section {
+  background: var(--navy);
+  padding: 100px 0;
+  text-align: center;
+}
+.cta-steps {
+  display: flex; flex-direction: column; gap: 0.7rem;
+  text-align: left;
+  max-width: 500px;
+  margin: 2rem auto;
+}
+.cta-step {
+  display: flex; gap: 1rem; align-items: baseline;
+  font-size: 15px; color: var(--white);
+}
+.step-num {
+  font-size: 13px; font-weight: 700;
+  color: var(--amber);
+  flex-shrink: 0; width: 20px;
+}
+.cta-emphasis {
+  margin: 2rem auto;
+  max-width: 560px;
+  padding: 1.2rem 1.5rem;
+  border: 1.5px solid var(--amber);
+  background: rgba(201,135,58,0.06);
+}
+.cta-emphasis p { font-size: 15px; color: var(--white); line-height: 1.9; }
+.cta-note { font-size: 12px; color: var(--muted); margin-top: 1.2rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: #080F1C;
+  padding: 2rem;
+  text-align: center;
+  font-size: 12px; color: var(--muted);
+}
+
+/* ── DIVIDER ── */
+.amber-line {
+  width: 40px; height: 2px;
+  background: var(--amber);
+  margin-bottom: 1.5rem;
+}
+
+/* ── フェードイン（JS） ── */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">中小企業未来経営CXO</span>
+  <a href="#cta-section" class="nav-cta">60分 無料診断</a>
+</nav>
+
+<!-- ── SECTION 1：FV ── -->
+<section id="fv">
+  <div class="inner">
+    <span class="fv-pre">中小企業未来経営CXO</span>
+    <div class="fv-h1">
+      会社は伸びている。<br>
+      でも、社長だけが<br>
+      <span>止まれなくなっていく。</span>
+    </div>
+
+    <div class="fv-sub-list">
+      <div class="fv-sub-item">問題が起きてから、共有される</div>
+      <div class="fv-sub-item">気づいた時には、もう遅い</div>
+      <div class="fv-sub-item">火消しだけで、一日が終わる</div>
+      <div class="fv-sub-item">「また俺が見るのか」が、増えていく</div>
+    </div>
+
+    <div class="fv-message">
+      <p>成長するほど、社長一人では見切れなくなっていく。<br>
+      必要なのは、社長のさらなる努力ではありません。<br>
+      <strong>「経営を、社長一人で回さない構造」</strong> です。</p>
+    </div>
+
+    <a href="#cta-section" class="btn-cta">60分 無料 経営構造診断を申し込む</a>
+  </div>
+</section>
+
+<!-- ── SECTION 2：創業期 ── -->
+<section class="sec-dark fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label">Section 01</div>
+    <h2 class="sec-h2">創業期は、社長の判断と行動力で<br>回っていた。</h2>
+    <p style="color:var(--muted);font-size:15px;line-height:1.9;">あの頃は、それでよかった。社長が即断する。社長が現場を把握する。社長が営業して、資金を読んで、判断する。<strong style="color:var(--white);">それが強みだった。その推進力が、会社を伸ばしてきた。</strong></p>
+
+    <div style="margin:2rem 0; padding:1.2rem; background:var(--navy-mid); border-left:3px solid var(--amber);">
+      <p style="color:var(--amber-lt);font-size:15px;line-height:1.9;">しかし——<br>売上が伸びた。人が増えた。案件が増えた。<br>判断の量が、情報の量が、管理しなければならない範囲が、広がった。</p>
+    </div>
+
+    <div class="emphasis-box">
+      <p>「社長一人では、見切れなくなった。」</p>
+    </div>
+
+    <p style="color:var(--muted);font-size:14px;line-height:1.9;">これは当然のことです。あの頃と、会社の規模が変わったのだから。<br>でも——経営の「構造」は、変わっていなかった。</p>
+  </div>
+</section>
+
+<!-- ── SECTION 3：後手化 ── -->
+<section class="sec-dark fade-in" style="padding-top:0;">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label">Section 02</div>
+    <h2 class="sec-h2">すると、すべてが<br><em>「後手」</em>になり始める。</h2>
+
+    <ul class="border-list">
+      <li>問題が起きてから、社長に共有される。</li>
+      <li>数字が出る頃には、もう手遅れになっている。</li>
+      <li>銀行対応が、毎回場当たりになる。</li>
+      <li>現場確認ばかりが、増えていく。</li>
+      <li>利益が出ているはずなのに、資金が残らない。</li>
+    </ul>
+
+    <div class="monologue-block">
+      <div class="mono">「また俺が見るのか。」</div>
+      <div class="mono">「気づいた時には遅い。」</div>
+      <div class="mono">「誰も、全体を分かっていない。」</div>
+    </div>
+
+    <p style="color:var(--muted);font-size:14px;line-height:1.9;">これは社員や幹部の問題ではありません。問題が早期に上がってくる構造がないから、起きていることです。そしてその構造を作れる人間が、社長しかいない。だから社長は、対応し続けるしかなくなる。</p>
+  </div>
+</section>
+
+<!-- ── SECTION 4：未来が止まる ── -->
+<section class="sec-light fade-in">
+  <div class="inner">
+    <div class="amber-line" style="background:var(--amber);"></div>
+    <div class="sec-label" style="color:var(--amber);">Section 03</div>
+    <h2 class="sec-h2" style="color:var(--text);">本当の問題は、社長が忙しいことではない。</h2>
+
+    <div style="padding:1.5rem; background:var(--navy); margin-bottom:2rem;">
+      <p style="font-size:20px; font-weight:700; color:var(--amber-lt); line-height:1.5;">社長が、未来を作る仕事を<br>失っていること。</p>
+    </div>
+
+    <div class="monologue-block">
+      <div class="mono" style="color:var(--navy);">「未来投資を考えたいのに、考えられない。」</div>
+      <div class="mono" style="color:var(--navy);">「幹部育成に時間を使いたいのに、使えない。」</div>
+      <div class="mono" style="color:var(--navy);">「新しい打ち手を考えたいのに、時間がない。」</div>
+      <div class="mono" style="color:var(--navy);">「未来より、対応ばかり増えていく。」</div>
+    </div>
+
+    <div style="margin:2rem 0; padding:1.2rem 1.5rem; background:var(--off-white); border-left:3px solid var(--text);">
+      <p style="font-size:14px; color:var(--text-sub); line-height:2;">火消しで1日が始まる。確認・承認・対応で午前が終わる。また問題が上がってきて、午後も消える。夜、数字のことを一人で考える。翌朝、また火消しから始まる。</p>
+    </div>
+
+    <div style="padding:1rem 1.5rem; background:var(--navy); border-left:3px solid var(--amber);">
+      <p style="font-size:16px; font-weight:700; color:var(--amber-lt);">社長は「未来を作る人」ではなく、「対応する人」になっていく。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 5：固定化 ── -->
+<section class="sec-offwhite fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label" style="color:var(--amber);">Section 04</div>
+    <h2 class="sec-h2" style="color:var(--text);">社長が頑張るほど、<br>社長依存が深まっていく。</h2>
+
+    <ul class="border-list" style="border-color:var(--text);">
+      <li style="color:var(--text);">社員は「社長に聞けばいい」と覚える。</li>
+      <li style="color:var(--text);">幹部は「社長が決める」と待つようになる。</li>
+      <li style="color:var(--text);">社長は「自分がやるしかない」と諦める。</li>
+    </ul>
+
+    <div class="danger-box">
+      <p><strong>努力すればするほど、社長依存が固まる。<br>
+      頑張れば頑張るほど、幹部が育たなくなる。<br>
+      「社長がいないと止まる会社」になっていく。</strong></p>
+    </div>
+
+    <p style="font-size:14px; color:var(--text-sub); line-height:1.9;">これは、社長が悪いのではありません。成長したから起きている、構造の問題です。そしてこの構造は——努力では抜け出せません。</p>
+  </div>
+</section>
+
+<!-- ── SECTION 6：未来経営CXO ── -->
+<section class="sec-dark fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label">Section 05</div>
+    <h2 class="sec-h2">社長が一人で抱えなくて済む状態を、<br>つくります。</h2>
+
+    <div class="emphasis-box">
+      <p style="font-size:16px;">社長の頭の中にある経営判断を、<br>組織で回る状態へ変えていく。<br><strong>疑似経営チーム。</strong></p>
+    </div>
+
+    <p style="font-size:15px; color:var(--muted); line-height:1.9; margin-bottom:1.5rem;">中小企業に不足しているのは、「会社全体を見て、未来を決める役割」です。部長・課長は育つ。でも、全体最適・資金判断・投資判断を担える人は育ちにくい。現場・オペレーションに集中する日々では、経営視点は育たないからです。だから私たちは、その役割を外部から補完します。</p>
+
+    <div class="two-col">
+      <div class="col-ok">
+        <div class="col-title">✅ やること</div>
+        <ul class="col-list">
+          <li>社長の経営判断を言語化・構造化する</li>
+          <li>「誰も全体を見ていない」状態に外から入る</li>
+          <li>社長がいなくても回る構造を段階的に作る</li>
+        </ul>
+      </div>
+      <div class="col-ng">
+        <div class="col-title">❌ やらないこと</div>
+        <ul class="col-list">
+          <li>月1アドバイスして終わる顧問ではない</li>
+          <li>融資が通ったら消える人ではない</li>
+          <li>財務数字だけを見る専門家ではない</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:14px; color:var(--muted); font-style:italic; margin-top:1rem;">社長の隣に立つ、もう一人の経営目線をつくります。</p>
+  </div>
+</section>
+
+<!-- ── SECTION 7：CFO8マトリクス ── -->
+<section class="sec-light fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label" style="color:var(--amber);">Section 06</div>
+    <h2 class="sec-h2">まず、「どこで社長依存が起きているか」を整理する。</h2>
+
+    <div style="padding:1rem 1.5rem; background:var(--navy); margin-bottom:1.5rem;">
+      <p style="font-size:14px; color:var(--amber-lt); line-height:1.9;">CFO8マトリクスは、社長依存がどこで起きているかを可視化する「経営の診断地図」です。どこが詰まっているか。どこが後手化しているか。どこで情報が止まっているか——を8つの領域で分解します。</p>
+    </div>
+
+    <div class="matrix-grid">
+      <div class="matrix-item"><div class="matrix-num">① 資金繰り管理</div><div class="matrix-name">キャッシュの可視化</div><div class="matrix-q">どこが見えていないか</div></div>
+      <div class="matrix-item"><div class="matrix-num">② 原価管理</div><div class="matrix-name">利益の構造化</div><div class="matrix-q">何が属人化しているか</div></div>
+      <div class="matrix-item"><div class="matrix-num">③ 月次経営</div><div class="matrix-name">情報の流通</div><div class="matrix-q">情報がどこで止まっているか</div></div>
+      <div class="matrix-item"><div class="matrix-num">④ 銀行対応</div><div class="matrix-name">金融機関との関係</div><div class="matrix-q">何が感覚頼りになっているか</div></div>
+      <div class="matrix-item"><div class="matrix-num">⑤ 経営計画</div><div class="matrix-name">未来の設計</div><div class="matrix-q">どこが社長の頭の中だけにあるか</div></div>
+      <div class="matrix-item"><div class="matrix-num">⑥ 組織と情報</div><div class="matrix-name">問題の伝達</div><div class="matrix-q">問題がどこで詰まるか</div></div>
+      <div class="matrix-item"><div class="matrix-num">⑦ 幹部育成</div><div class="matrix-name">自律の設計</div><div class="matrix-q">どこで自律が止まっているか</div></div>
+      <div class="matrix-item"><div class="matrix-num">⑧ 投資・未来設計</div><div class="matrix-name">社長の時間</div><div class="matrix-q">社長が考える時間があるか</div></div>
+    </div>
+
+    <p style="font-size:13px; color:var(--text-sub); font-style:italic;">「自社の状態を、社長が初めて外から見るためのもの」です。ここで初めて、何から手をつけるかが見えてきます。</p>
+  </div>
+</section>
+
+<!-- ── SECTION 8：After ── -->
+<section class="sec-dark fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label">Section 07</div>
+    <h2 class="sec-h2">目指すのは、「社長が経営者に戻れる状態」。</h2>
+
+    <div class="emphasis-box" style="margin-bottom:2rem;">
+      <p>止まれなかった社長が、<br>止まれるようになる。</p>
+    </div>
+
+    <div class="after-list">
+      <div class="after-item">火消しから抜け出せる。</div>
+      <div class="after-item">未来を考えられるようになる。</div>
+      <div class="after-item">幹部へ、任せられるようになる。</div>
+      <div class="after-item">数字に追われなくなる。</div>
+      <div class="after-item">攻めの投資判断ができるようになる。</div>
+      <div class="after-item">幹部と、未来の話ができるようになる。</div>
+      <div class="after-item">一人で抱えなくていい。</div>
+    </div>
+
+    <div style="margin-top:2rem; padding:1.2rem 1.5rem; border-top:2px solid var(--amber);">
+      <p style="font-size:17px; font-weight:700; color:var(--amber-lt); line-height:1.7;">社長が現場を離れても、経営判断が止まらない会社へ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 9：東の紹介 ── -->
+<section class="sec-light fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label" style="color:var(--amber);">Section 08</div>
+    <h2 class="sec-h2">「また俺がやるしかない」を、<br>現場で見てきました。</h2>
+
+    <div class="story-list">
+      <div class="story-item">数字だけでは説明できない、現場の苦しさを見てきました。</div>
+      <div class="story-item">利益が現場で消えていく瞬間を、内側から経験しました。</div>
+      <div class="story-item">「また俺がやるしかない」と社長が諦める瞬間を、隣で見てきました。</div>
+      <div class="story-item">社長が夜一人で数字と向き合う現実を、知っています。</div>
+      <div class="story-item">資金繰りの不安が、どれだけ社長を追い詰めるかを見てきました。</div>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge">解体業 取締役</span>
+      <span class="badge">管理部門統括</span>
+      <span class="badge">銀行対応実務</span>
+      <span class="badge">公認会計士</span>
+      <span class="badge">税理士</span>
+    </div>
+
+    <p style="font-size:15px; font-weight:700; color:var(--text); margin-bottom:0.5rem;">「財務×現場×経営」を一気通貫で接続できること。</p>
+    <p style="font-size:14px; color:var(--text-sub); font-style:italic;">「すごい人」ではなく、「分かってくれる人」でありたいと思っています。</p>
+  </div>
+</section>
+
+<!-- ── SECTION 10：ターゲット ── -->
+<section class="sec-offwhite fade-in">
+  <div class="inner">
+    <div class="amber-line"></div>
+    <div class="sec-label" style="color:var(--amber);">Section 09</div>
+    <h2 class="sec-h2">「今を乗り切りたい」ではなく、<br>「未来を作りたい」社長へ。</h2>
+
+    <div class="target-grid">
+      <div class="target-ok">
+        <div class="target-title">ご一緒できる方</div>
+        <ul class="target-list">
+          <li>売上3億円〜30億円</li>
+          <li>建設・解体・製造・現場系</li>
+          <li>成長中・管理が追いつかない</li>
+          <li>社長依存を感じている</li>
+          <li>未来を本気で作りたい</li>
+        </ul>
+      </div>
+      <div class="target-ng">
+        <div class="target-title" style="color:var(--red-bd);">ご一緒が難しい方</div>
+        <ul class="target-list">
+          <li>安さを最優先に考えている</li>
+          <li>丸投げで解決したい</li>
+          <li>補助金の取得だけが目的</li>
+          <li>今月・今期だけ乗り切りたい</li>
+          <li>変化より「延命」を求めている</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:13px; color:var(--text-sub); line-height:1.9;">私たちは「経営の構造を変えること」に集中しています。「今を乗り切りたいだけ」の方には、お応えできません。</p>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta-section" class="fade-in" style="background:var(--navy); padding:100px 0; text-align:center;">
+  <div class="inner">
+    <div class="amber-line" style="margin:0 auto 1.5rem;"></div>
+    <h2 style="font-size:clamp(20px,3.5vw,30px); font-weight:700; color:var(--white); margin-bottom:0.5rem;">まず、経営のどこで社長依存が起きているのか。</h2>
+    <h2 style="font-size:clamp(20px,3.5vw,30px); font-weight:700; color:var(--amber-lt); margin-bottom:2rem;">一緒に整理しませんか。</h2>
+
+    <div class="cta-steps">
+      <div class="cta-step"><span class="step-num">①</span><span>社長が今感じている「止まれなさ」のヒアリング</span></div>
+      <div class="cta-step"><span class="step-num">②</span><span>「社長依存」がどこに集中しているかの整理</span></div>
+      <div class="cta-step"><span class="step-num">③</span><span>CFO8マトリクスで、経営の詰まり箇所を可視化</span></div>
+      <div class="cta-step"><span class="step-num">④</span><span>「何から手をつけるか」の優先順位の提示</span></div>
+    </div>
+
+    <div class="cta-emphasis">
+      <p>「提案を聞く場」ではありません。<br>
+      「自社の経営構造を、初めて外から客観的に見る場」です。</p>
+    </div>
+
+    <p style="font-size:15px; color:var(--muted); margin-bottom:2rem; line-height:1.9;">社長が「止まれない」と感じているなら——<br>その止まれなさには、必ず構造的な理由があります。</p>
+
+    <a href="#" class="btn-cta" style="font-size:16px; padding:20px 48px;">▶ 60分 無料 経営構造診断を申し込む</a>
+
+    <p class="cta-note">診断後に無理な営業は行いません。</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 中小企業未来経営CXO｜All Rights Reserved.</p>
+</footer>
+
+<script>
+// フェードインアニメーション
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// スムーズスクロール
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
